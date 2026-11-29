@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using System.Reflection;
 
 [assembly: AssemblyTitle("Grid Merger by whoqgm")]
-[assembly: AssemblyVersion("1.11.2.0")]
+[assembly: AssemblyVersion("1.11.3.0")]
 [assembly: AssemblyCompany("whoqigami")]
 
 public sealed class GridFile
@@ -189,10 +189,10 @@ public sealed class MainWindow : Form
         using(var stream=typeof(MainWindow).Assembly.GetManifestResourceStream("background.png"))
             if(stream!=null) using(var loaded=Image.FromStream(stream)) backdrop=new Bitmap(loaded);
         var brand = new ArtworkMark("brand.png",0.70f);brand.SetBounds(654,64,334,86);brand.AccessibleName="whoqigami";Controls.Add(brand);
-        LabelAt("DOTA 2  /  HERO GRIDS   •   v1.11.2", 34, 26, 550, 30, 10, muted);
+        LabelAt("DOTA 2  /  HERO GRIDS   •   v1.11.3", 34, 26, 550, 30, 10, muted);
         var heading=LabelAt("Объединение сеток",32,65,560,48,24,Color.FromArgb(243,247,252));
         heading.Font=new Font("Segoe UI",24,FontStyle.Bold);((BackdropLabel)heading).HeadingGlow=true;
-        LabelAt("Ваши подборки героев — в одном файле для Dota 2.", 34, 118, 590, 32, 12.5f, muted);
+        LabelAt("Все любимые сетки героев — в одном файле", 34, 118, 590, 32, 12.5f, muted);
         var add = ButtonAt("+   Добавить файлы", 32, 166, 216, false);add.Click += delegate { PickFiles(); };
         var remove = ButtonAt("Убрать выбранные", 260, 166, 208, false);remove.Click += delegate {
             foreach(ListViewItem item in list.SelectedItems) files.Remove((GridFile)item.Tag); RefreshList();
@@ -409,6 +409,8 @@ static class Program
         Application.Run(window);
     }
 }
+
+
 
 
 
