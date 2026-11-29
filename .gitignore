@@ -1,0 +1,6 @@
+work/
+outputs/
+*-private.xml
+*.pfx
+*.p12
+*.key
